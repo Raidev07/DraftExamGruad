@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta name="theme-color" content="#486336" />
+    <title>ExamiGuard | Student Portal</title>
+    <link rel="stylesheet" href="../css/std_styles.css" />
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="../js/std_scripts.js"></script>
+</head>
+<body>
+<div class="app-shell">
+    <!-- Persistent sidebar -->
+    <aside class="sidebar" aria-label="Student navigation">
+        <a class="sidebar__brand" href="std_dashboard.html" aria-label="Go to dashboard">
+            <span class="brand-mark" data-brand-icon-wrap><i data-lucide="shield-check" data-brand-icon></i></span>
+            <img class="brand-logo-image" data-brand-logo alt="" hidden />
+            <span class="brand-copy"><strong class="brand-name" data-brand-name>ExamiGuard</strong><small class="brand-tagline" data-brand-tagline>Secure. Examine. Excel.</small></span>
+        </a>
+        <nav class="sidebar__nav">
+            <a class="nav-link" href="std_dashboard.html" title="Dashboard"><i data-lucide="layout-dashboard"></i><span class="nav-link__label">Dashboard</span></a>
+            <a class="nav-link is-active" href="std_classes.html" title="My Classes" aria-current="page"><i data-lucide="book-open"></i><span class="nav-link__label">My Classes</span></a>
+            <a class="nav-link" href="std_assessments.html" title="Assessments"><i data-lucide="clipboard-list"></i><span class="nav-link__label">Assessments</span></a>
+        </nav>
+        <div class="sidebar__spacer"></div>
+        <div class="sidebar__profile-wrap">
+            <button class="sidebar-profile" type="button" data-profile-menu-toggle aria-expanded="false" aria-label="Open student profile menu">
+                <span class="avatar" data-profile-initials>JD</span>
+                <span class="sidebar-profile__copy"><strong class="sidebar-profile__name" data-profile-name>Juan Dela Cruz</strong><small class="sidebar-profile__meta"><span data-profile-program>BSIT</span> · <span data-profile-section>Section 3D</span></small></span>
+                <i class="sidebar-profile__chevron" data-lucide="chevron-up"></i>
+            </button>
+            <div class="profile-menu" data-profile-menu>
+                <div class="profile-menu__heading"><strong data-profile-name>Juan Dela Cruz</strong><small>Student account</small></div>
+                <button type="button" data-open-modal="profile-modal"><i data-lucide="user-round-pen"></i>Edit Profile</button>
+                <button type="button"><i data-lucide="log-out"></i>Sign Out</button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div>
+                <span class="page-eyebrow">Student Portal</span>
+                <h1 class="page-title">My Classes</h1>
+                <p class="page-subtitle">Your enrolled classes, class announcements, and assessments in one place.</p>
+            </div>
+            <div class="topbar__actions">
+                <button class="icon-button" type="button" data-open-modal="notifications-modal" aria-label="Open notifications" title="Notifications"><i data-lucide="bell"></i><span class="notification-indicator"></span></button>
+                <button class="icon-button" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme"><i data-lucide="moon"></i></button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Class directory -->
+            <section data-class-list-view>
+                <div class="toolbar">
+                    <div class="toolbar__left">
+                        <div class="segmented-tabs" role="group" aria-label="Choose class view">
+                            <button type="button" class="is-active" data-class-tab="active" aria-pressed="true">Active Classes <span data-active-class-count>4</span></button>
+                            <button type="button" data-class-tab="archived" aria-pressed="false">Archived Classes <span data-archived-class-count>2</span></button>
+                        </div>
+                    </div>
+                    <div class="toolbar__right">
+                        <label class="search-control">
+                            <i data-lucide="search"></i>
+                            <input class="form-control" type="search" placeholder="Search your classes..." aria-label="Search classes" data-class-search />
+                        </label>
+                        <label class="filter-control">
+                            <select class="form-control" aria-label="Sort classes" data-class-sort>
+                                <option value="recent">Sort: Recently Added</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                                <option value="instructor">Instructor</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="class-grid" data-class-grid aria-live="polite">
+                    <div class="empty-state"><div class="empty-state__icon"><i data-lucide="loader-circle"></i></div><h3>Loading classes</h3><p>Displaying sample class information.</p></div>
+                </div>
+            </section>
+
+            <!-- Individual class screen, rendered from the static class data in std_scripts.js -->
+            <section class="is-hidden" data-class-detail-view aria-label="Class details">
+                <button class="back-link" type="button" data-back-to-classes><i data-lucide="arrow-left"></i>Back to My Classes</button>
+                <header class="class-hero">
+                    <span class="class-hero__eyebrow">Class Overview</span>
+                    <h2 data-detail-title>Information Security and Assurance I</h2>
+                    <p data-detail-description>Class description appears here.</p>
+                    <div class="class-hero__meta">
+                        <span><i data-lucide="graduation-cap"></i><span data-detail-code>BSIT 3D · IT 108</span></span>
+                        <span><i data-lucide="user-round"></i><span data-detail-instructor>Prof. Santos</span></span>
+                        <span><i data-lucide="calendar-days"></i><span data-detail-year>AY 2026–2027</span></span>
+                    </div>
+                </header>
+
+                <div class="class-detail-grid">
+                    <div class="class-detail-column">
+                        <article class="panel">
+                            <div class="panel__body">
+                                <div class="section-heading"><div><h2 class="section-heading__title"><i data-lucide="megaphone"></i>Class Announcements</h2><p class="section-heading__subtitle">Updates and instructions posted by your professor.</p></div></div>
+                                <div class="announcement-list" data-detail-announcements></div>
+                            </div>
+                        </article>
+                        <article class="panel">
+                            <div class="panel__body">
+                                <div class="section-heading"><div><h2 class="section-heading__title"><i data-lucide="clipboard-list"></i>Class Assessments</h2><p class="section-heading__subtitle">Quizzes, tests, and examinations assigned to this class.</p></div></div>
+                                <div class="detail-assessment-list" data-detail-assessments></div>
+                            </div>
+                        </article>
+                    </div>
+                    <aside class="class-detail-column">
+                        <article class="panel">
+                            <div class="panel__body">
+                                <div class="section-heading"><h2 class="section-heading__title"><i data-lucide="info"></i>Class Information</h2></div>
+                                <div class="stack-sm">
+                                    <div class="class-info-strip"><span>Instructor<strong data-detail-instructor>Prof. Santos</strong></span><span>Academic Year<strong data-detail-year>AY 2026–2027</strong></span></div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="panel scholastic-report-panel" aria-labelledby="scholastic-report-title">
+                            <div class="panel__body">
+                                <div class="section-heading">
+                                    <div>
+                                        <h2 class="section-heading__title" id="scholastic-report-title"><i data-lucide="chart-column"></i>Scholastic Activity Report</h2>
+                                        <p class="section-heading__subtitle">Compiled summary of your assessment results for this subject.</p>
+                                    </div>
+                                </div>
+                                <div data-detail-report>
+                                    <p class="form-hint">Loading sample scholastic activity report…</p>
+                                </div>
+                            </div>
+                        </article>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Notifications Modal / Drawer -->
+<dialog class="app-modal notification-modal" id="notifications-modal" aria-labelledby="notifications-title">
+    <div class="modal-header"><div><h2 id="notifications-title">Notifications</h2><p>Recent updates from your classes.</p></div><button class="modal-close" type="button" data-close-modal aria-label="Close notifications"><i data-lucide="x"></i></button></div>
+    <div class="modal-body"><div class="notification-list">
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="calendar-clock"></i></span><div><strong>Assessment schedule update</strong><p>The Midterm Examination for Information Security is available on December 15.</p><time>December 11, 2026</time></div></article>
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="megaphone"></i></span><div><strong>New class announcement</strong><p>Prof. Reyes posted a reminder for the practical assessment.</p><time>December 10, 2026</time></div></article>
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="clipboard-check"></i></span><div><strong>Assessment completed</strong><p>Your Database Design Test submission has been recorded in this sample view.</p><time>December 5, 2026</time></div></article>
+    </div></div>
+    <div class="modal-footer"><button class="button button--secondary" type="button" data-mark-all-read>Mark all as read</button></div>
+</dialog>
+
+<!-- Edit Profile Modal -->
+<dialog class="app-modal" id="profile-modal" aria-labelledby="profile-modal-title">
+    <form data-profile-form>
+        <div class="modal-header"><div><h2 id="profile-modal-title">Edit Profile</h2><p>Update the sample student profile displayed in the portal.</p></div><button class="modal-close" type="button" data-close-modal aria-label="Close modal"><i data-lucide="x"></i></button></div>
+        <div class="modal-body profile-form-grid">
+            <div class="modal-field"><label class="form-label" for="profile-first-name">First Name</label><input class="form-control" id="profile-first-name" name="firstName" type="text" required /></div>
+            <div class="modal-field"><label class="form-label" for="profile-last-name">Last Name</label><input class="form-control" id="profile-last-name" name="lastName" type="text" required /></div>
+            <div class="modal-field"><label class="form-label" for="profile-student-id">Student ID</label><input class="form-control" id="profile-student-id" name="studentId" type="text" /></div>
+        </div>
+        <div class="modal-footer"><button class="button button--secondary" type="button" data-close-modal>Cancel</button><button class="button button--primary" type="submit">Save Changes</button></div>
+    </form>
+</dialog>
+</body>
+</html>
