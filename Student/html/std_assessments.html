@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta name="theme-color" content="#486336" />
+    <title>ExamiGuard | Student Portal</title>
+    <link rel="stylesheet" href="../css/std_styles.css" />
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="../js/std_scripts.js"></script>
+</head>
+<body>
+<div class="app-shell">
+    <!-- Persistent sidebar -->
+    <aside class="sidebar" aria-label="Student navigation">
+        <a class="sidebar__brand" href="std_dashboard.html" aria-label="Go to dashboard">
+            <span class="brand-mark" data-brand-icon-wrap><i data-lucide="shield-check" data-brand-icon></i></span>
+            <img class="brand-logo-image" data-brand-logo alt="" hidden />
+            <span class="brand-copy"><strong class="brand-name" data-brand-name>ExamiGuard</strong><small class="brand-tagline" data-brand-tagline>Secure. Examine. Excel.</small></span>
+        </a>
+        <nav class="sidebar__nav">
+            <a class="nav-link" href="std_dashboard.html" title="Dashboard"><i data-lucide="layout-dashboard"></i><span class="nav-link__label">Dashboard</span></a>
+            <a class="nav-link" href="std_classes.html" title="My Classes"><i data-lucide="book-open"></i><span class="nav-link__label">My Classes</span></a>
+            <a class="nav-link is-active" href="std_assessments.html" title="Assessments" aria-current="page"><i data-lucide="clipboard-list"></i><span class="nav-link__label">Assessments</span></a>
+        </nav>
+        <div class="sidebar__spacer"></div>
+        <div class="sidebar__profile-wrap">
+            <button class="sidebar-profile" type="button" data-profile-menu-toggle aria-expanded="false" aria-label="Open student profile menu">
+                <span class="avatar" data-profile-initials>JD</span>
+                <span class="sidebar-profile__copy"><strong class="sidebar-profile__name" data-profile-name>Juan Dela Cruz</strong><small class="sidebar-profile__meta"><span data-profile-program>BSIT</span> · <span data-profile-section>Section 3D</span></small></span>
+                <i class="sidebar-profile__chevron" data-lucide="chevron-up"></i>
+            </button>
+            <div class="profile-menu" data-profile-menu>
+                <div class="profile-menu__heading"><strong data-profile-name>Juan Dela Cruz</strong><small>Student account</small></div>
+                <button type="button" data-open-modal="profile-modal"><i data-lucide="user-round-pen"></i>Edit Profile</button>
+                <button type="button"><i data-lucide="log-out"></i>Sign Out</button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div>
+                <span class="page-eyebrow">Student Portal</span>
+                <h1 class="page-title">Assessments</h1>
+                <p class="page-subtitle">View quizzes, tests, and examinations across your enrolled classes.</p>
+            </div>
+            <div class="topbar__actions">
+                <button class="icon-button" type="button" data-open-modal="notifications-modal" aria-label="Open notifications" title="Notifications"><i data-lucide="bell"></i><span class="notification-indicator"></span></button>
+                <button class="icon-button" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme"><i data-lucide="moon"></i></button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="toolbar">
+                <div class="toolbar__left">
+                    <label class="search-control">
+                        <i data-lucide="search"></i>
+                        <input class="form-control" type="search" placeholder="Search assessments..." aria-label="Search assessments" data-assessment-search />
+                    </label>
+                </div>
+                <div class="toolbar__right">
+                    <label class="filter-control">
+                        <select class="form-control" aria-label="Filter by class" data-assessment-class-filter>
+                            <option value="all">All Classes</option>
+                            <option value="information-security">Information Security and Assurance I</option>
+                            <option value="integrative-programming">Integrative Programming and Technologies</option>
+                            <option value="database-management">Database Management</option>
+                            <option value="human-computer-interaction">Human Computer Interaction</option>
+                        </select>
+                    </label>
+                    <label class="filter-control">
+                        <select class="form-control" aria-label="Sort assessments" data-assessment-sort>
+                            <option value="date-asc">Sort: Oldest to Newest</option>
+                            <option value="date-desc">Sort: Newest to Oldest</option>
+                            <option value="name-asc">Name: A to Z</option>
+                            <option value="name-desc">Name: Z to A</option>
+                            <option value="class-asc">Class Name</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="assessment-filters">
+                <div class="assessment-status-tabs" role="group" aria-label="Filter assessments by status">
+                    <button class="is-active" type="button" data-assessment-status="All" aria-pressed="true"><i data-lucide="layers"></i>All <span data-status-count>6</span></button>
+                    <button type="button" data-assessment-status="Available" aria-pressed="false"><i data-lucide="play-circle"></i>Available <span data-status-count>4</span></button>
+                    <button type="button" data-assessment-status="Completed" aria-pressed="false"><i data-lucide="check-circle-2"></i>Completed <span data-status-count>2</span></button>
+                </div>
+            </div>
+
+            <section class="panel table-panel" aria-labelledby="all-assessments-title">
+                <div class="table-panel__header">
+                    <div><h2 id="all-assessments-title"><i data-lucide="clipboard-list"></i>All Assessments</h2><p>Static sample assessment records for the frontend draft.</p></div>
+                </div>
+                <div class="table-responsive">
+                    <table class="assessment-table">
+                        <thead>
+                            <tr><th scope="col">Assessment</th><th scope="col">Class</th><th scope="col">Schedule</th><th scope="col">Duration / Points</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+                        </thead>
+                        <tbody data-assessment-table-body aria-live="polite">
+                            <tr><td colspan="6">Loading sample assessment records…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <p class="page-footnote">Hardcoded Records Only - Actual availability and results must be verified by the backend when integrated.</p>
+        </div>
+    </main>
+</div>
+
+<!-- Assessment Details / Results Modal -->
+<dialog class="app-modal" id="assessment-info-modal" aria-labelledby="assessment-modal-heading">
+    <div class="modal-header">
+        <div><h2 id="assessment-modal-heading" data-assessment-modal-title>Assessment Details</h2><p data-assessment-modal-class>Class name</p></div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close modal"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="assessment-detail-grid">
+            <div class="detail-metric"><small>Assessment Type</small><strong data-assessment-modal-type>Examination</strong></div>
+            <div class="detail-metric"><small>Status</small><strong data-assessment-modal-status>Available</strong></div>
+            <div class="detail-metric"><small>Schedule</small><strong data-assessment-modal-schedule>December 15, 2026 · 9:00 AM</strong></div>
+            <div class="detail-metric"><small>Time Limit</small><strong data-assessment-modal-duration>90 minutes</strong></div>
+            <div class="detail-metric"><small>Total Points</small><strong data-assessment-modal-points>60 points</strong></div>
+        </div>
+        <p class="modal-note" data-assessment-modal-note>Review the instructor's instructions and ensure you are ready before starting this assessment.</p>
+    </div>
+    <div class="modal-footer"><button class="button button--secondary" type="button" data-close-modal>Close</button></div>
+</dialog>
+
+<!-- Notifications Modal / Drawer -->
+<dialog class="app-modal notification-modal" id="notifications-modal" aria-labelledby="notifications-title">
+    <div class="modal-header"><div><h2 id="notifications-title">Notifications</h2><p>Recent updates from your classes.</p></div><button class="modal-close" type="button" data-close-modal aria-label="Close notifications"><i data-lucide="x"></i></button></div>
+    <div class="modal-body"><div class="notification-list">
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="calendar-clock"></i></span><div><strong>Assessment schedule update</strong><p>The Midterm Examination for Information Security is available on December 15.</p><time>December 11, 2026</time></div></article>
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="megaphone"></i></span><div><strong>New class announcement</strong><p>Prof. Reyes posted a reminder for the practical assessment.</p><time>December 10, 2026</time></div></article>
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="clipboard-check"></i></span><div><strong>Assessment completed</strong><p>Your Database Design Test submission has been recorded in this sample view.</p><time>December 5, 2026</time></div></article>
+    </div></div>
+    <div class="modal-footer"><button class="button button--secondary" type="button" data-mark-all-read>Mark all as read</button></div>
+</dialog>
+
+<!-- Edit Profile Modal -->
+<dialog class="app-modal" id="profile-modal" aria-labelledby="profile-modal-title">
+    <form data-profile-form>
+        <div class="modal-header"><div><h2 id="profile-modal-title">Edit Profile</h2><p>Update the sample student profile displayed in the portal.</p></div><button class="modal-close" type="button" data-close-modal aria-label="Close modal"><i data-lucide="x"></i></button></div>
+        <div class="modal-body profile-form-grid">
+            <div class="modal-field"><label class="form-label" for="profile-first-name">First Name</label><input class="form-control" id="profile-first-name" name="firstName" type="text" required /></div>
+            <div class="modal-field"><label class="form-label" for="profile-last-name">Last Name</label><input class="form-control" id="profile-last-name" name="lastName" type="text" required /></div>
+            <div class="modal-field"><label class="form-label" for="profile-student-id">Student ID</label><input class="form-control" id="profile-student-id" name="studentId" type="text" /></div>
+        </div>
+        <div class="modal-footer"><button class="button button--secondary" type="button" data-close-modal>Cancel</button><button class="button button--primary" type="submit">Save Changes</button></div>
+    </form>
+</dialog>
+</body>
+</html>
