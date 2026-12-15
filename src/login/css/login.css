@@ -1,0 +1,183 @@
+css
+/* General Styling */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f2f5fa;
+    font-family: Arial, sans-serif;
+}
+
+/* Login Container */
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #263859;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+/* Form */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Labels */
+label {
+    margin-bottom: 8px;
+    color: #333333;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="password"] {
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d9e6;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #f5f7fc;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+/* Input Focus */
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #4169e1;
+    box-shadow: 0 0 5px rgba(65, 105, 225, 0.2);
+    background-color: #ffffff;
+}
+
+/* Invalid Inputs */
+input.invalid {
+    border: 1px solid #dc3545 !important;
+    background-color: #fff5f5;
+}
+
+input.invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.2);
+}
+
+/* Login Options */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -12px;
+    margin-bottom: 20px;
+    gap: 8px;
+}
+
+/* Error Message */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: -12px;
+    margin-bottom: 20px;
+}
+
+/* Error Message - Always Left */
+#login-error {
+    display: none;
+    color: #dc3545;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Forgot Password - Always Right */
+.login-options a {
+    margin-left: auto;
+    color: #4169e1;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+button {
+    padding: 12px;
+    background-color: #4169e1;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #3154bd;
+}
+
+/* OR Separator */
+.or-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #888888;
+    font-size: 13px;
+    margin: 22px 0;
+}
+
+.or-text::before,
+.or-text::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #dddddd;
+}
+
+/* Google Placeholder */
+.google-placeholder {
+    text-align: center;
+    padding: 12px;
+    margin: 0;
+    border: 1px solid #d1d9e6;
+    border-radius: 6px;
+    color: #444444;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.google-placeholder:hover {
+    background-color: #f5f7fa;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        width: 90%;
+        padding: 25px;
+    }
+}
