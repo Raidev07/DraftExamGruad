@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamiGuard | Professor Portal</title>
+<link rel="stylesheet" href="Professor_Style.css">
+</head>
+<body>
+
+<nav class="sidebar">
+<div class="logo">
+    <div class="badge" data-icon="shield"></div>
+    <div class="label"><b>ExamiGuard</b><small>Secure. Examine. Excel.</small></div>
+</div>
+<div class="nav-menu">
+    <div class="nav-item active" data-view="classes"><span data-icon="book"></span><span class="label">My Classes</span></div>
+    <div class="nav-item" data-view="exams"><span data-icon="clipboard"></span><span class="label">Exams</span></div>
+</div>
+<div class="nav-item acct" id="accountBtn">
+    <div class="avatar">JD</div>
+    <div class="who label"><b>Prof. Juan Dela Cruz</b><small>Faculty</small></div>
+    <span class="label" data-icon="up"></span>
+</div>
+</nav>
+
+<div class="dropdown" id="accountMenu">
+<a>Profile</a>
+<a>Settings</a>
+<a class="logout" id="logoutBtn">Log Out</a>
+</div>
+
+<div class="main">
+<header class="topbar">
+    <div>
+    <div class="eyebrow">Professor Portal</div>
+    <h1 id="pageTitle"></h1>
+    <p id="pageSubtitle"></p>
+    </div>
+    <button class="icon-btn" id="createBtn" title="Create new class" data-icon="plus"></button>
+</header>
+<div class="content" id="pageContent"></div>
+</div>
+
+<!-- Confirm save class -->
+<div class="overlay" id="confirmModal"><div class="modal">
+<h2>Save Class</h2><p>Are you sure all the information are correct?</p>
+<div class="actions"><button class="btn" id="confirmCancel">Cancel</button><button class="btn primary" id="confirmSave">Save</button></div>
+</div></div>
+
+<!-- Class saved -->
+<div class="overlay" id="savedModal"><div class="modal">
+<h2>Class Saved!</h2><p>You can now view your created section in your dashboard.</p>
+<div class="actions"><button class="btn primary" id="savedOk">OK</button></div>
+</div></div>
+
+<!-- Assign exam -->
+<div class="overlay" id="assignModal"><div class="modal">
+<h2>Assign Exam</h2>
+<p id="assignMsg">Choose an exam from your Exams tab to assign to this class.</p>
+<div class="field" id="assignField"><select id="assignSelect"></select></div>
+<div class="actions"><button class="btn" id="assignCancel">Cancel</button><button class="btn primary" id="assignConfirm">Assign</button></div>
+</div></div>
+
+<!-- Class settings (edit class info) -->
+<div class="overlay" id="settingsModal"><div class="modal wide">
+<h2>Class Settings</h2><p>Edit the information of this class.</p>
+<div class="field"><label>Name:</label><input id="sName"><div class="error">Required</div></div>
+<div class="field"><label>Course Code:</label><input id="sCode"><div class="error">Required</div></div>
+<div class="field"><label>Section:</label><input id="sSection"><div class="error">Required</div></div>
+<div class="field"><label>Room / Schedule:</label><input id="sRoom"></div>
+<div class="field"><label>Description:</label><textarea id="sDesc" rows="3"></textarea></div>
+<div class="actions"><button class="btn" id="settingsCancel">Cancel</button><button class="btn primary" id="settingsSave">Save Changes</button></div>
+</div></div>
+
+<!-- Add announcement -->
+<div class="overlay" id="announceModal"><div class="modal wide">
+<h2>Add Announcement</h2><p>Remind students about a scheduled exam.</p>
+<div class="field"><label>Title:</label><input id="aTitle" placeholder="e.g. Midterm Examination Schedule"><div class="error">Required</div></div>
+<div class="field"><label>Exam Date:</label><input id="aDate" type="date"><div class="error">Required</div></div>
+<div class="field"><label>Message:</label><textarea id="aMsg" rows="3" placeholder="Optional"></textarea></div>
+<div class="actions"><button class="btn" id="announceCancel">Cancel</button><button class="btn primary" id="announcePost">Post</button></div>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
