@@ -159,6 +159,10 @@ const CLASS_DATA = [
 /* 4. STATIC ASSESSMENT DIRECTORY DATA
    Only Available and Completed statuses are used in this draft.
 */
+
+/* Placeholder for examination page URL */
+const ASSESSMENT_PAGE_URL = "std_examination.html";
+
 const ASSESSMENT_DATA = [
     { id: "a-001", title: "Midterm Examination", type: "Examination", classId: "information-security", className: "Information Security and Assurance I", section: "BSIT 3D", schedule: "December 15, 2026 · 9:00 AM", sortDate: "2026-12-15T09:00:00", duration: "90 min", points: "60 pts", status: "Available" },
     { id: "a-002", title: "Practical Assessment 2", type: "Practical", classId: "integrative-programming", className: "Integrative Programming and Technologies", section: "BSIT 3D", schedule: "December 16, 2026 · 1:00 PM", sortDate: "2026-12-16T13:00:00", duration: "60 min", points: "50 pts", status: "Available" },
@@ -462,9 +466,14 @@ function getScholasticSummary(item) {
     };
 }
 
+
 function renderScholasticReport(item) {
     const summary = getScholasticSummary(item);
-    const percentageLabel = summary.possible > 0 ? `${summary.percentage.toFixed(1)}%` : "—";
+
+    const percentageLabel = summary.possible > 0
+        ? `${summary.percentage.toFixed(1)}%`
+        : "—";
+
     const resultRows = summary.completed.length
         ? summary.completed.map(assessment => `
             <div class="scholastic-result-row">
@@ -472,31 +481,69 @@ function renderScholasticReport(item) {
                     <strong>${escapeHTML(assessment.title)}</strong>
                     <small>${escapeHTML(assessment.type)} · ${escapeHTML(assessment.schedule)}</small>
                 </div>
-                <strong class="scholastic-result-row__score">${assessment.score} / ${assessment.maxScore}</strong>
-            </div>`).join("")
-        : `<p class="scholastic-report__empty">No released assessment results are available for this subject yet.</p>`;
+
+                <strong class="scholastic-result-row__score">
+                    ${assessment.score} / ${assessment.maxScore}
+                </strong>
+            </div>
+        `).join("")
+        : `<p class="scholastic-report__empty">
+            No released assessment results are available for this subject yet.
+        </p>`;
 
     return `
         <div class="scholastic-report">
+
+            <!-- Summary Metrics -->
             <div class="scholastic-report__metrics">
-                <div class="scholastic-metric"><span>Completed</span><strong>${summary.completedCount}</strong></div>
-                <div class="scholastic-metric"><span>Compiled Score</span><strong>${summary.possible > 0 ? `${summary.earned} / ${summary.possible}` : "—"}</strong></div>
-                <div class="scholastic-metric scholastic-metric--wide"><span>Overall Result Summary</span><strong>${percentageLabel}</strong></div>
+
+                <div class="scholastic-metric">
+                    <span>Assessments Completed</span>
+                    <strong>${summary.completedCount}</strong>
+                </div>
+
+                <div class="scholastic-metric">
+                    <span>Overall Result</span>
+                    <strong>${percentageLabel}</strong>
+                </div>
+
             </div>
-            <div class="scholastic-report__progress" role="img" aria-label="Compiled score percentage: ${percentageLabel}">
-                <span style="width: ${summary.percentage.toFixed(1)}%"></span>
-            </div>
+
+            <!-- Individual Assessment Results -->
             <div class="scholastic-report__results">
                 <h3>Assessment Results</h3>
                 ${resultRows}
             </div>
+
+            <!-- Report Actions -->
             <div class="scholastic-report__actions">
-                <button class="button button--secondary button--small" type="button" disabled aria-disabled="true"><i data-lucide="download"></i>Download Summary</button>
-                <button class="button button--secondary button--small" type="button" disabled aria-disabled="true"><i data-lucide="printer"></i>Print Summary</button>
+                <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    disabled
+                    aria-disabled="true">
+                    <i data-lucide="download"></i>
+                    Download Summary
+                </button>
+
+                <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    disabled
+                    aria-disabled="true">
+                    <i data-lucide="printer"></i>
+                    Print Summary
+                </button>
             </div>
-            <p class="scholastic-report__note">Download and print are visual placeholders in this prototype.</p>
-        </div>`;
+
+            <p class="scholastic-report__note">
+                Download and print are visual placeholders in this prototype.
+            </p>
+
+        </div>
+    `;
 }
+
 
 function showClassDetail(classId) {
     const item = CLASS_DATA.find(entry => entry.id === classId);
@@ -536,7 +583,9 @@ function showClassDetail(classId) {
                 <p>${escapeHTML(assessment.type)} <span>•</span> ${escapeHTML(assessment.schedule)}</p>
                 <small>${escapeHTML(assessment.duration)} <span>•</span> ${escapeHTML(assessment.points)}</small>
             </div>
-            ${assessment.status === "Available" ? `<button class="button button--primary button--small" type="button">Take Assessment</button>` : `<span class="detail-assessment__completed"><i data-lucide="check-circle-2"></i> Submitted</span>`}
+            ${assessment.status === "Available"
+                ? `<a class="button button--primary button--small" href="std_examination.html">Take Assessment</a>`
+                : `<span class="detail-assessment__completed"><i data-lucide="check-circle-2"></i> Submitted</span>`}
         </article>`).join("");
 
     refreshLucideIcons();
@@ -678,6 +727,16 @@ function fillAssessmentModal(item, mode) {
     dialog.querySelector("[data-assessment-modal-note]").textContent = mode === "result"
         ? "This is a frontend sample. Result details and scores are not connected to a backend yet."
         : "Review the instructor's instructions and ensure you are ready before starting this assessment.";
+    
+    // Examination Page Link
+    const modalFooter = dialog.querySelector("[data-assessment-modal-footer]");
+    if (modalFooter) {
+        const canTakeAssessment = mode === "details" && item.status === "Available";
+        modalFooter.innerHTML = canTakeAssessment
+            ? `<a class="button button--primary" href="${ASSESSMENT_PAGE_URL}">Take Assessment</a>`
+            : `<button class="button button--secondary" type="button" data-close-modal>Close</button>`;
+    }
+
     openModal("assessment-info-modal");
 }
 
