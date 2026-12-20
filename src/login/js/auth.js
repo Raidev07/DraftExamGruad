@@ -9,6 +9,17 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 const loginError = document.getElementById("login-error");
 
+// Demo credentials only
+// Student: account: Jason123, password: Jason123!
+const stdcorrectEmail = "Jason123";
+const stdcorrectPassword = "Jason123!";
+
+// Professor: account: Prof123, password: Prof123!
+const profcorrectEmail = "Prof123";
+const profcorrectPassword = "Prof123!";
+
+let isstdValid = false;
+let isprofValid = false;
 
 // ==========================================
 // LOGIN VALIDATION
@@ -19,15 +30,20 @@ if (loginForm) {
     loginForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
-        // Demo credentials only
-        const correctEmail = "admin";
-        const correctPassword = "admin";
+        isstdValid =
+            email.value.trim() === stdcorrectEmail &&
+            password.value === stdcorrectPassword;
 
-        const isValid =
-            email.value.trim() === correctEmail &&
-            password.value === correctPassword;
+        isprofValid =
+            email.value.trim() === profcorrectEmail &&
+            password.value === profcorrectPassword;
 
-        if (isValid) {
+        if (isstdValid || isprofValid) {
+
+            sessionStorage.setItem(
+                "userType",
+                isstdValid ? "student" : "professor"
+            );
 
             email.classList.remove("invalid");
             password.classList.remove("invalid");
@@ -160,12 +176,25 @@ if (verifyForm) {
             });
 
             otpError.style.display = "none";
-            window.location.href = "dashboard.html";
+
+            const userType = sessionStorage.getItem("userType");
+
+            if (userType === "student") {
+                window.location.href = "../../Student/html/std_dashboard.html";
+            }
+            else if (userType === "professor") {
+                window.location.href = "../../Professor/Professor_Dashboard.html";
+            }
+            else {
+                window.location.href = "login.html";
+            }
 
         } else {
 
             otpInputs.forEach(input => {
                 input.classList.add("invalid");
+                input.value = "";
+                input.placeholder = "-";
             });
 
             otpError.style.display = "block";
@@ -212,3 +241,4 @@ if (verifyForm) {
         }, 1000);
     });
 }
+
