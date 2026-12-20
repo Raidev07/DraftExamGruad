@@ -322,6 +322,10 @@ const CLASS_DATA = [
 /* 4. STATIC ASSESSMENT DIRECTORY DATA
    Only Available and Completed statuses are used in this draft.
 */
+
+/* Placeholder for examination page URL */
+const ASSESSMENT_PAGE_URL = "std_examination.html";
+
 const ASSESSMENT_DATA = [
     {
         id: "a-001",
@@ -812,10 +816,19 @@ function getScholasticSummary(item) {
     };
 }
 
+
 function renderScholasticReport(item) {
     const summary = getScholasticSummary(item);
+<<<<<<< HEAD
     const percentageLabel =
         summary.possible > 0 ? `${summary.percentage.toFixed(1)}%` : "—";
+=======
+
+    const percentageLabel = summary.possible > 0
+        ? `${summary.percentage.toFixed(1)}%`
+        : "—";
+
+>>>>>>> d4ee8b47b4b590c50ebc8ca7b96a3d065e0fca76
     const resultRows = summary.completed.length
         ? summary.completed
               .map(
@@ -825,33 +838,77 @@ function renderScholasticReport(item) {
                     <strong>${escapeHTML(assessment.title)}</strong>
                     <small>${escapeHTML(assessment.type)} · ${escapeHTML(assessment.schedule)}</small>
                 </div>
+<<<<<<< HEAD
                 <strong class="scholastic-result-row__score">${assessment.score} / ${assessment.maxScore}</strong>
             </div>`,
               )
               .join("")
         : `<p class="scholastic-report__empty">No released assessment results are available for this subject yet.</p>`;
+=======
+
+                <strong class="scholastic-result-row__score">
+                    ${assessment.score} / ${assessment.maxScore}
+                </strong>
+            </div>
+        `).join("")
+        : `<p class="scholastic-report__empty">
+            No released assessment results are available for this subject yet.
+        </p>`;
+>>>>>>> d4ee8b47b4b590c50ebc8ca7b96a3d065e0fca76
 
     return `
         <div class="scholastic-report">
+
+            <!-- Summary Metrics -->
             <div class="scholastic-report__metrics">
-                <div class="scholastic-metric"><span>Completed</span><strong>${summary.completedCount}</strong></div>
-                <div class="scholastic-metric"><span>Compiled Score</span><strong>${summary.possible > 0 ? `${summary.earned} / ${summary.possible}` : "—"}</strong></div>
-                <div class="scholastic-metric scholastic-metric--wide"><span>Overall Result Summary</span><strong>${percentageLabel}</strong></div>
+
+                <div class="scholastic-metric">
+                    <span>Assessments Completed</span>
+                    <strong>${summary.completedCount}</strong>
+                </div>
+
+                <div class="scholastic-metric">
+                    <span>Overall Result</span>
+                    <strong>${percentageLabel}</strong>
+                </div>
+
             </div>
-            <div class="scholastic-report__progress" role="img" aria-label="Compiled score percentage: ${percentageLabel}">
-                <span style="width: ${summary.percentage.toFixed(1)}%"></span>
-            </div>
+
+            <!-- Individual Assessment Results -->
             <div class="scholastic-report__results">
                 <h3>Assessment Results</h3>
                 ${resultRows}
             </div>
+
+            <!-- Report Actions -->
             <div class="scholastic-report__actions">
-                <button class="button button--secondary button--small" type="button" disabled aria-disabled="true"><i data-lucide="download"></i>Download Summary</button>
-                <button class="button button--secondary button--small" type="button" disabled aria-disabled="true"><i data-lucide="printer"></i>Print Summary</button>
+                <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    disabled
+                    aria-disabled="true">
+                    <i data-lucide="download"></i>
+                    Download Summary
+                </button>
+
+                <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    disabled
+                    aria-disabled="true">
+                    <i data-lucide="printer"></i>
+                    Print Summary
+                </button>
             </div>
-            <p class="scholastic-report__note">Download and print are visual placeholders in this prototype.</p>
-        </div>`;
+
+            <p class="scholastic-report__note">
+                Download and print are visual placeholders in this prototype.
+            </p>
+
+        </div>
+    `;
 }
+
 
 function showClassDetail(classId) {
     const item = CLASS_DATA.find((entry) => entry.id === classId);
@@ -908,10 +965,17 @@ function showClassDetail(classId) {
                 <p>${escapeHTML(assessment.type)} <span>•</span> ${escapeHTML(assessment.schedule)}</p>
                 <small>${escapeHTML(assessment.duration)} <span>•</span> ${escapeHTML(assessment.points)}</small>
             </div>
+<<<<<<< HEAD
             ${assessment.status === "Available" ? `<button class="button button--primary button--small" type="button">Take Assessment</button>` : `<span class="detail-assessment__completed"><i data-lucide="check-circle-2"></i> Submitted</span>`}
         </article>`,
         )
         .join("");
+=======
+            ${assessment.status === "Available"
+                ? `<a class="button button--primary button--small" href="std_examination.html">Take Assessment</a>`
+                : `<span class="detail-assessment__completed"><i data-lucide="check-circle-2"></i> Submitted</span>`}
+        </article>`).join("");
+>>>>>>> d4ee8b47b4b590c50ebc8ca7b96a3d065e0fca76
 
     refreshLucideIcons();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1089,6 +1153,7 @@ function initAssessments() {
 function fillAssessmentModal(item, mode) {
     const dialog = document.getElementById("assessment-info-modal");
     if (!dialog) return;
+<<<<<<< HEAD
     dialog.querySelector("[data-assessment-modal-title]").textContent =
         item.title;
     dialog.querySelector("[data-assessment-modal-class]").textContent =
@@ -1107,6 +1172,28 @@ function fillAssessmentModal(item, mode) {
         mode === "result"
             ? "This is a frontend sample. Result details and scores are not connected to a backend yet."
             : "Review the instructor's instructions and ensure you are ready before starting this assessment.";
+=======
+    dialog.querySelector("[data-assessment-modal-title]").textContent = item.title;
+    dialog.querySelector("[data-assessment-modal-class]").textContent = item.className;
+    dialog.querySelector("[data-assessment-modal-type]").textContent = item.type;
+    dialog.querySelector("[data-assessment-modal-schedule]").textContent = item.schedule;
+    dialog.querySelector("[data-assessment-modal-duration]").textContent = item.duration;
+    dialog.querySelector("[data-assessment-modal-points]").textContent = item.points;
+    dialog.querySelector("[data-assessment-modal-status]").textContent = item.status;
+    dialog.querySelector("[data-assessment-modal-note]").textContent = mode === "result"
+        ? "This is a frontend sample. Result details and scores are not connected to a backend yet."
+        : "Review the instructor's instructions and ensure you are ready before starting this assessment.";
+    
+    // Examination Page Link
+    const modalFooter = dialog.querySelector("[data-assessment-modal-footer]");
+    if (modalFooter) {
+        const canTakeAssessment = mode === "details" && item.status === "Available";
+        modalFooter.innerHTML = canTakeAssessment
+            ? `<a class="button button--primary" href="${ASSESSMENT_PAGE_URL}">Take Assessment</a>`
+            : `<button class="button button--secondary" type="button" data-close-modal>Close</button>`;
+    }
+
+>>>>>>> d4ee8b47b4b590c50ebc8ca7b96a3d065e0fca76
     openModal("assessment-info-modal");
 }
 

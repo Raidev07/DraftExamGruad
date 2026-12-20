@@ -494,6 +494,41 @@
                         </div>
                     </article>
                 </div>
+<<<<<<< HEAD
+=======
+
+                <aside class="dashboard-right">
+                    <article class="panel">
+                        <div class="panel__body">
+                            <div class="section-heading">
+                                <h2 class="section-heading__title"><i data-lucide="megaphone"></i>Announcements</h2>
+                                <button class="text-action" type="button">View All <i data-lucide="arrow-right"></i></button>
+                            </div>
+                            <div class="announcement-card">
+                                <h3 class="announcement-card__title"><i data-lucide="info"></i>Assessment Schedule Update</h3>
+                                <p>The Midterm Examination in Information Security and Assurance I will be available on December 15.</p>
+                                <time datetime="2026-12-11">December 11, 2026 · 10:30 AM</time>
+                            </div>
+                        </div>
+                    </article>
+                </aside>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Join Class Modal -->
+<dialog class="app-modal" id="join-class-modal" aria-labelledby="join-class-title">
+    <form data-join-form>
+        <div class="modal-header">
+            <div><h2 id="join-class-title">Join a Class</h2><p>Enter the class code provided by your professor.</p></div>
+            <button class="modal-close" type="button" data-close-modal aria-label="Close modal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body modal-form-grid">
+            <div class="modal-field">
+                <label class="form-label" for="class-code-input">Class Code</label>
+                <input class="form-control" id="class-code-input" type="text" placeholder="e.g. ISA-3D-108" autocomplete="off" data-join-code />
+>>>>>>> d4ee8b47b4b590c50ebc8ca7b96a3d065e0fca76
             </div>
             <div class="modal-footer">
                 <button
@@ -506,6 +541,7 @@
             </div>
         </dialog>
 
+<<<<<<< HEAD
         <!-- Edit Profile Modal -->
         <dialog
             class="app-modal"
@@ -577,6 +613,23 @@
                 </div>
             </form>
         </dialog>
+=======
+<!-- Notifications Modal / Drawer -->
+<dialog class="app-modal notification-modal" id="notifications-modal" aria-labelledby="notifications-title">
+    <div class="modal-header">
+        <div><h2 id="notifications-title">Notifications</h2><p>Recent updates from your classes.</p></div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close notifications"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="notification-list">
+            <article class="notification-item"><span class="notification-item__icon"><i data-lucide="calendar-clock"></i></span><div><strong>Assessment schedule update</strong><p>The Midterm Examination for Information Security is available on December 15.</p><time>December 11, 2026</time></div></article>
+            <article class="notification-item"><span class="notification-item__icon"><i data-lucide="megaphone"></i></span><div><strong>New class announcement</strong><p>Prof. Reyes posted a reminder for the practical assessment.</p><time>December 10, 2026</time></div></article>
+            <article class="notification-item"><span class="notification-item__icon"><i data-lucide="clipboard-check"></i></span><div><strong>Assessment completed</strong><p>Your Assessment Submission on Information Security I - Quiz 1 has been recorded.</p><time>December 5, 2026</time></div></article>
+        </div>
+    </div>
+    <div class="modal-footer"><button class="button button--secondary" type="button" data-mark-all-read>Mark all as read</button></div>
+</dialog>
+>>>>>>> d4ee8b47b4b590c50ebc8ca7b96a3d065e0fca76
 
         <dialog class="app-modal signout-modal" id="signout-modal" aria-labelledby="signout-title">
             <div class="modal-header">

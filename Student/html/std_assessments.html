@@ -509,6 +509,7 @@
                 </button>
             </div>
 
+<<<<<<< HEAD
             <div class="modal-footer">
                 <button class="button button--primary" type="button" data-close-modal>
                     Cancel
@@ -520,4 +521,69 @@
             </div>
         </dialog>
     </body>
+=======
+            <section class="panel table-panel" aria-labelledby="all-assessments-title">
+                <div class="table-panel__header">
+                    <div><h2 id="all-assessments-title"><i data-lucide="clipboard-list"></i>All Assessments</h2><p>Static sample assessment records for the frontend draft.</p></div>
+                </div>
+                <div class="table-responsive">
+                    <table class="assessment-table">
+                        <thead>
+                            <tr><th scope="col">Assessment</th><th scope="col">Class</th><th scope="col">Schedule</th><th scope="col">Duration / Points</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+                        </thead>
+                        <tbody data-assessment-table-body aria-live="polite">
+                            <tr><td colspan="6">Loading sample assessment records…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <p class="page-footnote">Hardcoded Records Only - Actual availability and results must be verified by the backend when integrated.</p>
+        </div>
+    </main>
+</div>
+
+<!-- Assessment Details / Results Modal -->
+<dialog class="app-modal" id="assessment-info-modal" aria-labelledby="assessment-modal-heading">
+    <div class="modal-header">
+        <div><h2 id="assessment-modal-heading" data-assessment-modal-title>Assessment Details</h2><p data-assessment-modal-class>Class name</p></div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close modal"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="assessment-detail-grid">
+            <div class="detail-metric"><small>Assessment Type</small><strong data-assessment-modal-type>Examination</strong></div>
+            <div class="detail-metric"><small>Status</small><strong data-assessment-modal-status>Available</strong></div>
+            <div class="detail-metric"><small>Schedule</small><strong data-assessment-modal-schedule>December 15, 2026 · 9:00 AM</strong></div>
+            <div class="detail-metric"><small>Time Limit</small><strong data-assessment-modal-duration>90 minutes</strong></div>
+            <div class="detail-metric"><small>Total Points</small><strong data-assessment-modal-points>60 points</strong></div>
+        </div>
+        <p class="modal-note" data-assessment-modal-note>Review the instructor's instructions and ensure you are ready before starting this assessment.</p>
+    </div>
+    <div class="modal-footer" data-assessment-modal-footer><button class="button button--secondary" type="button" data-close-modal>Close</button></div>
+</dialog>
+
+<!-- Notifications Modal / Drawer -->
+<dialog class="app-modal notification-modal" id="notifications-modal" aria-labelledby="notifications-title">
+    <div class="modal-header"><div><h2 id="notifications-title">Notifications</h2><p>Recent updates from your classes.</p></div><button class="modal-close" type="button" data-close-modal aria-label="Close notifications"><i data-lucide="x"></i></button></div>
+    <div class="modal-body"><div class="notification-list">
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="calendar-clock"></i></span><div><strong>Assessment schedule update</strong><p>The Midterm Examination for Information Security is available on December 15.</p><time>December 11, 2026</time></div></article>
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="megaphone"></i></span><div><strong>New class announcement</strong><p>Prof. Reyes posted a reminder for the practical assessment.</p><time>December 10, 2026</time></div></article>
+        <article class="notification-item"><span class="notification-item__icon"><i data-lucide="clipboard-check"></i></span><div><strong>Assessment completed</strong><p>Your Database Design Test submission has been recorded in this sample view.</p><time>December 5, 2026</time></div></article>
+    </div></div>
+    <div class="modal-footer"><button class="button button--secondary" type="button" data-mark-all-read>Mark all as read</button></div>
+</dialog>
+
+<!-- Edit Profile Modal -->
+<dialog class="app-modal" id="profile-modal" aria-labelledby="profile-modal-title">
+    <form data-profile-form>
+        <div class="modal-header"><div><h2 id="profile-modal-title">Edit Profile</h2><p>Update the sample student profile displayed in the portal.</p></div><button class="modal-close" type="button" data-close-modal aria-label="Close modal"><i data-lucide="x"></i></button></div>
+        <div class="modal-body profile-form-grid">
+            <div class="modal-field"><label class="form-label" for="profile-first-name">First Name</label><input class="form-control" id="profile-first-name" name="firstName" type="text" required /></div>
+            <div class="modal-field"><label class="form-label" for="profile-last-name">Last Name</label><input class="form-control" id="profile-last-name" name="lastName" type="text" required /></div>
+            <div class="modal-field"><label class="form-label" for="profile-student-id">Student ID</label><input class="form-control" id="profile-student-id" name="studentId" type="text" /></div>
+        </div>
+        <div class="modal-footer"><button class="button button--secondary" type="button" data-close-modal>Cancel</button><button class="button button--primary" type="submit">Save Changes</button></div>
+    </form>
+</dialog>
+</body>
+>>>>>>> d4ee8b47b4b590c50ebc8ca7b96a3d065e0fca76
 </html>
